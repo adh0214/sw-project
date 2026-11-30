@@ -25,6 +25,7 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
   const [productCandidates, setProductCandidates] = useState([]);
   const [productPrices, setProductPrices] = useState(null);
   const [isCameraActive, setIsCameraActive] = useState(false);
+  const [cameraFacing, setCameraFacing] = useState('user');
   const [cameraError, setCameraError] = useState(null);
   const [lookupError, setLookupError] = useState(null);
   const [permission, requestPermission] = useCameraPermissions();
@@ -169,15 +170,22 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
           setIsCameraActive(false);
           return;
         }
-        const frontCamera = cameras.find((camera) => /front|user|selfie|전면|앞면/i.test(camera.label));
+        const preferredCamera = cameras.find((camera) => (
+          cameraFacing === 'user'
+            ? /front|user|selfie|전면|앞면/i.test(camera.label)
+            : /back|rear|environment|후면|뒷면/i.test(camera.label)
+        ));
+        const cameraConfig = preferredCamera
+          ? { deviceId: { exact: preferredCamera.id } }
+          : { facingMode: cameraFacing };
         const videoConstraints = {
-          ...(frontCamera ? { deviceId: { exact: frontCamera.id } } : { facingMode: 'user' }),
+          ...cameraConfig,
           width: { ideal: 1920 },
           height: { ideal: 1080 },
           frameRate: { ideal: 30 },
         };
         await scanner.start(
-          frontCamera ? { deviceId: { exact: frontCamera.id } } : { facingMode: 'user' },
+          cameraConfig,
           {
             fps: 12,
             aspectRatio: 1.777778,
@@ -201,7 +209,11 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
             video.style.width = '100%';
             video.style.height = '100%';
             video.style.display = 'block';
-            video.style.setProperty('transform', 'scaleX(-1)', 'important');
+            video.style.setProperty(
+              'transform',
+              cameraFacing === 'user' ? 'scaleX(-1)' : 'none',
+              'important'
+            );
             video.style.transformOrigin = 'center center';
             video.style.objectFit = 'cover';
 
@@ -272,7 +284,7 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
       }
       if (webScannerRef.current === scanner) webScannerRef.current = null;
     };
-  }, [visible, isCameraActive, scannedResult]);
+  }, [visible, isCameraActive, scannedResult, cameraFacing]);
 
   const handleConfirmProduct = () => {
     if (scannedResult?.data) {
@@ -319,8 +331,8 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
                   </View>
                 ) : <CameraView
                   nativeID="stockmate-barcode-camera"
-                  style={styles.cameraFill}
-                  facing="front"
+                  style={[styles.cameraFill, cameraFacing === 'user' && styles.cameraMirror]}
+                  facing={cameraFacing}
                   barcodeScannerSettings={{
                     barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e', 'code128', 'code39', 'itf14'],
                   }}
@@ -365,17 +377,29 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
 
             {/* 카메라 토글 및 시뮬레이션 빠른 테스트 */}
             <View style={styles.cameraControlRow}>
-              <TouchableOpacity
-                style={[styles.cameraToggleBtn, isCameraActive ? styles.cameraBtnActive : styles.cameraBtnInactive]}
-                onPress={isCameraActive ? stopCamera : startCamera}
-              >
-                <Ionicons name={isCameraActive ? "videocam" : "videocam-outline"} size={16} color="#fff" />
-                <Text style={styles.cameraToggleBtnText}>
-                  {isCameraActive ? '카메라 끄기' : '카메라 켜기'}
-                </Text>
-              </TouchableOpacity>
+              <View style={styles.cameraActionButtons}>
+                <TouchableOpacity
+                  style={[styles.cameraToggleBtn, isCameraActive ? styles.cameraBtnActive : styles.cameraBtnInactive]}
+                  onPress={isCameraActive ? stopCamera : startCamera}
+                >
+                  <Ionicons name={isCameraActive ? "videocam" : "videocam-outline"} size={16} color="#fff" />
+                  <Text style={styles.cameraToggleBtnText}>
+                    {isCameraActive ? '카메라 끄기' : '카메라 켜기'}
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.cameraSwitchBtn}
+                  onPress={() => setCameraFacing((current) => (current === 'user' ? 'environment' : 'user'))}
+                  accessibilityLabel={cameraFacing === 'user' ? '후면 카메라로 전환' : '전면 카메라로 전환'}
+                >
+                  <Ionicons name="camera-reverse-outline" size={16} color={theme.colors.primary} />
+                  <Text style={styles.cameraSwitchBtnText}>
+                    {cameraFacing === 'user' ? '후면 카메라' : '전면 카메라'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
               <Text style={styles.cameraControlHint}>
-              {Platform.OS === 'web' ? '전면 웹캠 · 좌우 반전 · 1080p 우선' : '전면 카메라 · 좌우 반전 스캔'}
+                {cameraFacing === 'user' ? '전면 · 좌우 반전' : '후면 · 일반 방향'}
               </Text>
             </View>
 
@@ -571,6 +595,8 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     zIndex: 1,
+  },
+  cameraMirror: {
     transform: [{ scaleX: -1 }],
   },
   webScannerContainer: {
@@ -698,7 +724,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: 8,
     marginBottom: 14,
+  },
+  cameraActionButtons: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   cameraToggleBtn: {
     flexDirection: 'row',
@@ -713,6 +746,20 @@ const styles = StyleSheet.create({
   },
   cameraBtnInactive: {
     backgroundColor: '#64748B',
+  },
+  cameraSwitchBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: 10,
+    gap: 5,
+    backgroundColor: '#EEF2FF',
+  },
+  cameraSwitchBtnText: {
+    color: theme.colors.primary,
+    fontSize: 12,
+    fontWeight: '700',
   },
   cameraToggleBtnText: {
     color: '#fff',
