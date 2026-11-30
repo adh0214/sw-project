@@ -169,15 +169,15 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
           setIsCameraActive(false);
           return;
         }
-        const backCamera = cameras.find((camera) => /back|rear|environment|후면|뒷면/i.test(camera.label));
+        const frontCamera = cameras.find((camera) => /front|user|selfie|전면|앞면/i.test(camera.label));
         const videoConstraints = {
-          ...(backCamera ? { deviceId: { exact: backCamera.id } } : { facingMode: 'environment' }),
+          ...(frontCamera ? { deviceId: { exact: frontCamera.id } } : { facingMode: 'user' }),
           width: { ideal: 1920 },
           height: { ideal: 1080 },
           frameRate: { ideal: 30 },
         };
         await scanner.start(
-          backCamera ? { deviceId: { exact: backCamera.id } } : { facingMode: 'environment' },
+          frontCamera ? { deviceId: { exact: frontCamera.id } } : { facingMode: 'user' },
           {
             fps: 12,
             aspectRatio: 1.777778,
@@ -201,7 +201,7 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
             video.style.width = '100%';
             video.style.height = '100%';
             video.style.display = 'block';
-            video.style.transform = 'scaleX(-1)';
+            video.style.setProperty('transform', 'scaleX(-1)', 'important');
             video.style.transformOrigin = 'center center';
             video.style.objectFit = 'cover';
 
@@ -320,7 +320,7 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
                 ) : <CameraView
                   nativeID="stockmate-barcode-camera"
                   style={styles.cameraFill}
-                  facing="back"
+                  facing="front"
                   barcodeScannerSettings={{
                     barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e', 'code128', 'code39', 'itf14'],
                   }}
