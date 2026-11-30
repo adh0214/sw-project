@@ -454,8 +454,14 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
             {scannedResult && (
               <View style={styles.resultCard}>
                 <View style={styles.resultHeader}>
-                  <Ionicons name="checkmark-circle" size={20} color="#059669" />
-                  <Text style={styles.resultTitle}>소비자포털 참가격 상품 확인됨</Text>
+                  <Ionicons
+                    name={scannedResult.success ? 'checkmark-circle' : 'alert-circle'}
+                    size={20}
+                    color={scannedResult.success ? '#059669' : '#d97706'}
+                  />
+                  <Text style={styles.resultTitle}>
+                    {scannedResult.success ? '상품 정보 확인됨' : '상품 정보 없음 · 직접 입력해 주세요'}
+                  </Text>
                 </View>
 
                 <View style={styles.productRow}>
@@ -465,7 +471,9 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
                       분류: {scannedResult.data.category} • 기본 보관: {scannedResult.data.defaultLocation}
                     </Text>
                     <Text style={styles.productPrice}>
-                      기준가 {scannedResult.data.standardPrice?.toLocaleString()}원 ({scannedResult.data.unit})
+                      {scannedResult.data.standardPrice != null
+                        ? `기준가 ${scannedResult.data.standardPrice.toLocaleString()}원 (${scannedResult.data.unit})`
+                        : `규격: ${scannedResult.data.unit || '정보 없음'}`}
                     </Text>
                     {productPrices?.items?.length > 0 ? productPrices.items.map((price, index) => (
                       <Text key={`${price.entpId || price.entpName || 'store'}-${index}`} style={styles.productMeta}>

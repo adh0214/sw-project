@@ -192,14 +192,26 @@ export const consumerPortalBarcodeCatalog = {
  * 바코드 번호를 조회하여 공공/유통 포털에 등록된 상품 상세정보를 반환합니다.
  */
 export async function fetchProductFromConsumerPortal(barcode) {
-  // 네트워크 레이턴시 시뮬레이션 (200~400ms)
-  await new Promise(resolve => setTimeout(resolve, 300));
-
   const trimmed = String(barcode).trim();
   const withCycle = (data) => ({
     ...data,
     consumptionCycleDays: suggestConsumptionCycleDays(data.name, data.category),
   });
+
+  try {
+    const response = await fetch(`/api/barcode?barcode=${encodeURIComponent(trimmed)}`);
+    if (response.ok) {
+      const result = await response.json();
+      return { ...result, data: withCycle(result.data) };
+    }
+    if (response.status !== 404) {
+      const payload = await response.json().catch(() => ({}));
+      throw new Error(payload.error || '상품 바코드를 조회하지 못했습니다.');
+    }
+  } catch (error) {
+    // 네이티브 앱처럼 API 서버에 연결할 수 없는 환경에서는 기존 내장 목록을 조회합니다.
+    if (!(error instanceof TypeError)) throw error;
+  }
 
   if (consumerPortalBarcodeCatalog[trimmed]) {
     return {
@@ -210,23 +222,22 @@ export async function fetchProductFromConsumerPortal(barcode) {
   }
 
   // 등록되지 않은 신규 바코드일 경우 한국 유통표준(880) 또는 일반 바코드 파싱 스마트 유추
-  const isKoreaBarcode = trimmed.startsWith('880');
   return {
-    success: true,
-    source: '24시간 열린 소비자포털 (표준 식별체계 자동 판별)',
+    success: false,
+    source: '상품 데이터에서 바코드를 찾지 못했습니다.',
     data: withCycle({
       barcode: trimmed,
-      name: isKoreaBarcode ? `국내 유통 표준 생필품 (${trimmed.slice(-4)})` : `수입 유통 규격 상품 (${trimmed.slice(-4)})`,
-      brand: '공공 표준 등록 제조사',
-      category: isKoreaBarcode ? '주방/생활잡화' : '생활용품',
+      name: `미등록 상품 (${trimmed})`,
+      brand: '',
+      category: '직접 확인 필요',
       defaultLocation: '펜트리/수납장',
-      standardPrice: 9900,
+      standardPrice: null,
       unit: '1개',
-      origin: isKoreaBarcode ? '대한민국' : '해외규격',
+      origin: '',
       portalRegisteredDate: new Date().toISOString().split('T')[0],
-      certification: 'KC 인증 검증 대기',
-      imageUrl: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&auto=format&fit=crop&q=80',
-      description: '소비자 포털 실시간 스캔 매핑 신규 생필품'
+      certification: '',
+      imageUrl: '',
+      description: '상품 데이터에 없습니다. 상품명을 직접 확인해 주세요.'
     }),
   };
 }

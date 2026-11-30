@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
+const { lookupBarcode } = require('./serverless/barcodeCatalog');
 
 const envFile = path.join(__dirname, '.env');
 if (fs.existsSync(envFile)) {
@@ -66,6 +67,28 @@ const server = http.createServer(async (req, res) => {
   if (requestUrl.pathname.startsWith('/api/')) {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Access-Control-Allow-Origin', '*');
+    if (requestUrl.pathname === '/api/barcode') {
+      const barcode = (requestUrl.searchParams.get('barcode') || '').replace(/\s/g, '');
+      if (!/^\d{8,14}$/.test(barcode)) {
+        res.writeHead(400);
+        res.end(JSON.stringify({ error: '8~14자리 숫자 바코드를 입력해 주세요.' }));
+        return;
+      }
+      try {
+        const data = await lookupBarcode(barcode);
+        if (!data) {
+          res.writeHead(404);
+          res.end(JSON.stringify({ error: '상품 데이터에서 바코드를 찾지 못했습니다.' }));
+          return;
+        }
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, source: data.source, data }));
+      } catch (error) {
+        res.writeHead(500);
+        res.end(JSON.stringify({ error: '상품 바코드 데이터를 읽지 못했습니다.' }));
+      }
+      return;
+    }
     if (!KCA_API_KEY) {
       res.writeHead(503);
       res.end(JSON.stringify({ error: 'KCA_SERVICE_KEY 환경변수를 설정해야 참가격 API를 사용할 수 있습니다.' }));
