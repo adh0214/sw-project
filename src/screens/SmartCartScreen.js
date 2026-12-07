@@ -81,8 +81,8 @@ export default function SmartCartScreen({ navigation }) {
         {/* 상단 탭 전환: 장바구니 vs 결제 내역 */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.headerTitle}>스마트 장바구니</Text>
-            <Text style={styles.headerSub}>최저가 한 번에 결제 & 재고 자동 충전</Text>
+            <Text style={styles.headerTitle}>장바구니</Text>
+            <Text style={styles.headerSub}>상품과 주문 내역</Text>
           </View>
           
           <View style={styles.tabToggle}>
@@ -91,7 +91,7 @@ export default function SmartCartScreen({ navigation }) {
               onPress={() => setActiveTab('CART')}
             >
               <Text style={[styles.toggleBtnText, activeTab === 'CART' && styles.toggleBtnTextActive]}>
-                장바구니 ({cartCount})
+                담은 상품 ({cartCount})
               </Text>
             </TouchableOpacity>
 
@@ -100,7 +100,7 @@ export default function SmartCartScreen({ navigation }) {
               onPress={() => setActiveTab('ORDERS')}
             >
               <Text style={[styles.toggleBtnText, activeTab === 'ORDERS' && styles.toggleBtnTextActive]}>
-                구매 내역 ({orders.length})
+                주문 ({orders.length})
               </Text>
             </TouchableOpacity>
           </View>
@@ -111,9 +111,9 @@ export default function SmartCartScreen({ navigation }) {
             {/* 장바구니 안내 팁 */}
             {cart.length > 0 && (
               <View style={styles.benefitBanner}>
-                <Ionicons name="sparkles" size={16} color="#059669" />
+                <Ionicons name="sparkles" size={16} color="#247F67" />
                 <Text style={styles.benefitBannerText}>
-                  구매 완료 시 재고가 자동으로 충전되어 '여유' 상태로 바뀝니다.
+                  주문하면 재고 수량이 자동으로 늘어요.
                 </Text>
                 <TouchableOpacity onPress={clearCart}>
                   <Text style={styles.clearText}>전체삭제</Text>
@@ -130,15 +130,15 @@ export default function SmartCartScreen({ navigation }) {
               ListEmptyComponent={
                 <View style={styles.emptyContainer}>
                   <Ionicons name="cart-outline" size={60} color={theme.colors.textMuted} />
-                  <Text style={styles.emptyTitle}>장바구니가 비어 있습니다.</Text>
+                  <Text style={styles.emptyTitle}>담은 상품이 없어요.</Text>
                   <Text style={styles.emptySub}>
-                    틴더 스와이프 또는 최저가 추천에서 부족한 생필품을 담아보세요.
+                    재고 화면에서 필요한 상품을 담아보세요.
                   </Text>
                   <TouchableOpacity
                     style={styles.emptyGoBtn}
                     onPress={() => navigation.navigate('스와이프홈')}
                   >
-                    <Text style={styles.emptyGoBtnText}>틴더 스와이프 체크하러 가기</Text>
+                    <Text style={styles.emptyGoBtnText}>재고 확인하기</Text>
                   </TouchableOpacity>
                 </View>
               }
@@ -188,7 +188,7 @@ export default function SmartCartScreen({ navigation }) {
                         style={styles.linkBtn}
                         onPress={() => openProductLink(item)}
                       >
-                        <Ionicons name="open-outline" size={14} color="#15803D" />
+                        <Ionicons name="open-outline" size={14} color="#287457" />
                         <Text style={styles.linkBtnText}>최저가 링크</Text>
                       </TouchableOpacity>
                       <TouchableOpacity
@@ -208,9 +208,9 @@ export default function SmartCartScreen({ navigation }) {
               <View style={styles.stickyFooter}>
                 <View style={styles.totalRow}>
                   <View>
-                    <Text style={styles.totalLabel}>총 결제 예상 금액 (무료배송)</Text>
+                    <Text style={styles.totalLabel}>예상 결제 금액</Text>
                     <Text style={styles.totalSavings}>
-                      💡 최저가 조합으로 약 {Math.round(cartTotalPrice * 0.15).toLocaleString()}원 절약 중!
+                      약 {Math.round(cartTotalPrice * 0.15).toLocaleString()}원 절약 예상
                     </Text>
                   </View>
                   <Text style={styles.totalAmount}>
@@ -226,7 +226,7 @@ export default function SmartCartScreen({ navigation }) {
                 >
                   <Ionicons name="flash" size={20} color="#FBBF24" />
                   <Text style={styles.checkoutBtnText}>
-                    총 {cartTotalPrice.toLocaleString()}원 한 번에 구매하기
+                    {cartTotalPrice.toLocaleString()}원 구매하기
                   </Text>
                   <Ionicons name="arrow-forward" size={18} color="#fff" />
                 </TouchableOpacity>
@@ -243,9 +243,9 @@ export default function SmartCartScreen({ navigation }) {
             ListEmptyComponent={
               <View style={styles.emptyContainer}>
                 <Ionicons name="receipt-outline" size={60} color={theme.colors.textMuted} />
-                <Text style={styles.emptyTitle}>구매 내역이 없습니다.</Text>
+                  <Text style={styles.emptyTitle}>주문 내역이 없어요.</Text>
                 <Text style={styles.emptySub}>
-                  장바구니에서 결제를 진행하면 재고가 자동으로 충전됩니다.
+                  주문을 완료하면 재고가 자동으로 늘어요.
                 </Text>
               </View>
             }
@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
   },
   tabToggle: {
     flexDirection: 'row',
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EEF3F1',
     borderRadius: 12,
     padding: 3,
   },
@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
   },
   benefitBannerText: {
     fontSize: 11,
-    color: '#065F46',
+    color: '#23634D',
     flex: 1,
     fontWeight: '600',
   },
@@ -376,14 +376,14 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
     ...theme.shadows.soft,
   },
   itemImage: {
     width: 76,
     height: 76,
     borderRadius: 14,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: '#E1E9E6',
     marginRight: 12,
   },
   itemInfo: {
@@ -439,7 +439,7 @@ const styles = StyleSheet.create({
   qtyBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     borderRadius: 8,
     borderWidth: 1,
     borderColor: theme.colors.border,
@@ -459,7 +459,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EAF5EF',
     borderWidth: 1,
     borderColor: '#86EFAC',
     borderRadius: 8,
@@ -469,7 +469,7 @@ const styles = StyleSheet.create({
   linkBtnText: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#15803D',
+    color: '#287457',
   },
   deleteBtn: {
     padding: 6,
@@ -516,7 +516,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     borderTopWidth: 1,
-    borderTopColor: '#E2E8F0',
+    borderTopColor: '#E1E9E6',
     ...theme.shadows.modal,
   },
   totalRow: {
@@ -532,7 +532,7 @@ const styles = StyleSheet.create({
   },
   totalSavings: {
     fontSize: 11,
-    color: '#059669',
+    color: '#247F67',
     fontWeight: '700',
     marginTop: 2,
   },
@@ -562,7 +562,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
     ...theme.shadows.soft,
   },
   orderHeader: {
@@ -571,7 +571,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomColor: '#EEF3F1',
     paddingBottom: 8,
   },
   orderId: {
@@ -591,7 +591,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   statusBadgeText: {
-    color: '#059669',
+    color: '#247F67',
     fontSize: 11,
     fontWeight: '700',
   },
@@ -612,7 +612,7 @@ const styles = StyleSheet.create({
   orderItemQty: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#059669',
+    color: '#247F67',
   },
   orderFooter: {
     flexDirection: 'row',
@@ -620,7 +620,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 8,
     borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
+    borderTopColor: '#EEF3F1',
     paddingTop: 8,
   },
   orderPayMethod: {

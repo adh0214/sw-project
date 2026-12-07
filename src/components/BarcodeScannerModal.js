@@ -310,7 +310,7 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
           <View style={styles.header}>
             <View style={styles.headerTitleWrap}>
               <MaterialCommunityIcons name="barcode-scan" size={24} color={theme.colors.primary} />
-              <Text style={styles.headerTitle}>바코드 카메라 스캔 등록</Text>
+              <Text style={styles.headerTitle}>바코드 스캔</Text>
             </View>
             <TouchableOpacity onPress={onClose} style={styles.closeButton}>
               <Ionicons name="close" size={24} color={theme.colors.textSecondary} />
@@ -406,7 +406,7 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
             {lookupError ? <Text style={styles.lookupError}>{lookupError}</Text> : null}
 
             {/* 등록 상품 샘플 바코드 */}
-            <Text style={styles.sectionTitle}>등록 상품 바코드 예시</Text>
+            <Text style={styles.sectionTitle}>빠른 검색</Text>
             <View style={styles.presetContainer}>
               {sampleBarcodes.map((item, index) => (
                 <TouchableOpacity
@@ -424,7 +424,7 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
             </View>
 
             {/* 수동 바코드 번호 직접 입력 */}
-            <Text style={styles.sectionTitle}>바코드 번호 직접 입력</Text>
+            <Text style={styles.sectionTitle}>바코드 입력</Text>
             <View style={styles.inputRow}>
               <TextInput
                 style={styles.input}
@@ -450,7 +450,7 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
             {/* 조회 결과 카드 */}
             {productCandidates.length > 0 && (
               <View style={styles.resultCard}>
-                <Text style={styles.sectionTitle}>참가격 검색 결과 ({productCandidates.length}개)</Text>
+                <Text style={styles.sectionTitle}>검색 결과 {productCandidates.length}개</Text>
                 {productCandidates.map((item, index) => (
                   <TouchableOpacity
                     key={`${item.goodId || item.goodName}-${index}`}
@@ -481,7 +481,7 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
                   <Ionicons
                     name={scannedResult.success ? 'checkmark-circle' : 'alert-circle'}
                     size={20}
-                    color={scannedResult.success ? '#059669' : '#d97706'}
+                    color={scannedResult.success ? '#247F67' : '#d97706'}
                   />
                   <Text style={styles.resultTitle}>
                     {scannedResult.success ? '상품 정보 확인됨' : '상품 정보 없음 · 직접 입력해 주세요'}
@@ -518,7 +518,7 @@ export default function BarcodeScannerModal({ visible, onClose, onProductDetecte
                   style={styles.applyButton}
                   onPress={handleConfirmProduct}
                 >
-                  <Text style={styles.applyButtonText}>이 상품으로 등록하기</Text>
+                  <Text style={styles.applyButtonText}>상품 등록</Text>
                   <Ionicons name="arrow-forward" size={16} color="#fff" />
                 </TouchableOpacity>
               </View>
@@ -551,7 +551,7 @@ const styles = StyleSheet.create({
     paddingTop: 18,
     paddingBottom: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#E2E8F0',
+    borderBottomColor: '#E1E9E6',
   },
   headerTitleWrap: {
     flexDirection: 'row',
@@ -561,7 +561,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 17,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
   },
   closeButton: {
     padding: 4,
@@ -572,7 +572,7 @@ const styles = StyleSheet.create({
   },
   scannerViewport: {
     height: 220,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#20332E',
     borderRadius: 18,
     overflow: 'hidden',
     position: 'relative',
@@ -631,7 +631,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: 16,
     height: 16,
-    borderColor: '#4F46E5',
+    borderColor: '#1D786C',
   },
   cornerTL: {
     top: -2,
@@ -682,17 +682,17 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#10B981',
+    backgroundColor: '#2A9271',
   },
   cameraStatusText: {
-    color: '#E2E8F0',
+    color: '#E1E9E6',
     fontSize: 11,
     fontWeight: '600',
   },
   scannerHint: {
     position: 'absolute',
     bottom: 10,
-    color: '#94A3B8',
+    color: '#94A39D',
     fontSize: 11,
     zIndex: 10,
     textAlign: 'center',
@@ -742,10 +742,10 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   cameraBtnActive: {
-    backgroundColor: '#059669',
+    backgroundColor: '#247F67',
   },
   cameraBtnInactive: {
-    backgroundColor: '#64748B',
+    backgroundColor: '#687A73',
   },
   cameraSwitchBtn: {
     flexDirection: 'row',
@@ -754,7 +754,7 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: 10,
     gap: 5,
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
   },
   cameraSwitchBtnText: {
     color: theme.colors.primary,
@@ -768,12 +768,12 @@ const styles = StyleSheet.create({
   },
   cameraControlHint: {
     fontSize: 11,
-    color: '#64748B',
+    color: '#687A73',
   },
   sectionTitle: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#334155',
+    color: '#3C5049',
     marginBottom: 8,
     marginTop: 4,
   },
@@ -784,16 +784,16 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   presetChip: {
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
     paddingHorizontal: 10,
     paddingVertical: 7,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#C7D2FE',
+    borderColor: '#B9D8D2',
   },
   presetChipText: {
     fontSize: 12,
-    color: '#4338CA',
+    color: '#17665D',
     fontWeight: '600',
   },
   inputRow: {
@@ -803,17 +803,17 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CDDAD5',
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 10,
     fontSize: 14,
-    color: '#0F172A',
+    color: '#20332E',
   },
   lookupButton: {
-    backgroundColor: '#4F46E5',
+    backgroundColor: '#1D786C',
     paddingHorizontal: 20,
     justifyContent: 'center',
     alignItems: 'center',
@@ -833,7 +833,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   resultCard: {
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EAF5EF',
     borderWidth: 1,
     borderColor: '#86EFAC',
     borderRadius: 14,
@@ -849,7 +849,7 @@ const styles = StyleSheet.create({
   resultTitle: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#15803D',
+    color: '#287457',
   },
   productRow: {
     marginBottom: 12,
@@ -860,23 +860,23 @@ const styles = StyleSheet.create({
   productName: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
   },
   productMeta: {
     fontSize: 12,
-    color: '#64748B',
+    color: '#687A73',
   },
   productPrice: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#166534',
+    color: '#23634D',
     marginTop: 2,
   },
   applyButton: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#10B981',
+    backgroundColor: '#2A9271',
     paddingVertical: 12,
     borderRadius: 10,
     gap: 6,

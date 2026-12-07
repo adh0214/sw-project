@@ -74,12 +74,12 @@ function TabNavigator() {
         tabBarActiveTintColor: theme.colors.primary,
         tabBarInactiveTintColor: theme.colors.textMuted,
         tabBarStyle: {
-          backgroundColor: '#FFFFFF',
+          backgroundColor: theme.colors.surface,
           borderTopWidth: 1,
-          borderTopColor: '#E2E8F0',
-          height: 62,
+          borderTopColor: theme.colors.border,
+          height: 64,
           paddingBottom: 8,
-          paddingTop: 6,
+          paddingTop: 4,
           ...theme.shadows.soft,
         },
         tabBarLabelStyle: {
@@ -106,21 +106,21 @@ function TabNavigator() {
       <Tab.Screen
         name="스와이프홈"
         component={SwipeStockScreen}
-        options={{ tabBarLabel: '스와이프 홈' }}
+        options={{ tabBarLabel: '홈' }}
       />
       <Tab.Screen
         name="재고목록"
         component={InventoryScreen}
-        options={{ tabBarLabel: '재고 목록' }}
+        options={{ tabBarLabel: '재고' }}
       />
       <Tab.Screen
         name="제품추천"
         component={RecommendationScreen}
         options={{
-          tabBarLabel: '최저가 추천',
+          tabBarLabel: '추천',
           tabBarBadge: warningCount > 0 ? warningCount : undefined,
           tabBarBadgeStyle: {
-            backgroundColor: '#059669',
+            backgroundColor: '#247F67',
             color: '#FFFFFF',
             fontSize: 10,
             fontWeight: '800',
@@ -145,7 +145,7 @@ function TabNavigator() {
         name="재고현황"
         component={StockStatusScreen}
         options={{
-          tabBarLabel: '재고 현황',
+          tabBarLabel: '현황',
         }}
       />
     </Tab.Navigator>
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     flex: 1,
     width: '100%',
     height: '100%',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#EEF3F1',
     alignItems: 'center',
     justifyContent: 'center',
     ...(Platform.OS === 'web' ? { minHeight: '100vh', display: 'flex' } : {}),
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 460,
     height: '100%',
-    backgroundColor: '#F8F9FA',
+    backgroundColor: '#F5F7F5',
     overflow: 'hidden',
     ...(Platform.OS === 'web'
       ? {
@@ -206,9 +206,9 @@ const styles = StyleSheet.create({
           display: 'flex',
           flexDirection: 'column',
           borderLeftWidth: 1,
-          borderLeftColor: '#1E293B',
+          borderLeftColor: '#E1E9E6',
           borderRightWidth: 1,
-          borderRightColor: '#1E293B',
+          borderRightColor: '#E1E9E6',
         }
       : {}),
   },

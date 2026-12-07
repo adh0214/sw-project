@@ -53,10 +53,10 @@ const MALL_THEMES = {
     name: '네이버',
     shortName: '네이버 쇼핑',
     icon: '🟢',
-    accentColor: '#059669',
-    bgColor: '#ECFDF5',
-    borderColor: '#A7F3D0',
-    textColor: '#047857',
+    accentColor: '#247F67',
+    bgColor: '#EAF5EF',
+    borderColor: '#BFE0CE',
+    textColor: '#287457',
   },
 };
 
@@ -154,9 +154,9 @@ export default function RecommendationScreen({ navigation, route }) {
         {/* 상단 헤더 */}
         <View style={styles.header}>
           <View style={styles.headerLeftCol}>
-            <Text style={styles.headerTitle}>실시간 쇼핑몰 API 최저가 추천</Text>
+            <Text style={styles.headerTitle}>최저가 추천</Text>
             <Text style={styles.headerSub}>
-              네이버 Open API · 11번가 · 쿠팡 실시간 가격 피드 연동
+              쇼핑몰별 가격 비교
             </Text>
           </View>
           <View style={styles.headerBtnGroup}>
@@ -166,7 +166,7 @@ export default function RecommendationScreen({ navigation, route }) {
               onPress={() => setApiConfigModalVisible(true)}
               title="API 키 연동 설정"
             >
-              <Ionicons name="settings-outline" size={16} color="#4F46E5" />
+              <Ionicons name="settings-outline" size={16} color="#1D786C" />
               <Text style={styles.apiConfigBtnText}>API 설정</Text>
             </TouchableOpacity>
 
@@ -183,7 +183,7 @@ export default function RecommendationScreen({ navigation, route }) {
                 <Ionicons name="refresh" size={15} color="#FFFFFF" />
               )}
               <Text style={styles.refreshApiBtnText}>
-                {isApiSyncing ? '조회 중...' : '실시간 갱신'}
+                {isApiSyncing ? '조회 중' : '새로고침'}
               </Text>
             </TouchableOpacity>
           </View>
@@ -194,7 +194,7 @@ export default function RecommendationScreen({ navigation, route }) {
           <View style={styles.apiStatusLeft}>
             <View style={styles.pulseDot} />
             <Text style={styles.apiStatusText}>
-              <Text style={styles.boldStatus}>실시간 쇼핑몰 API 연동 중</Text> (최근 동기화: {lastSyncedTime})
+              <Text style={styles.boldStatus}>가격 정보 연결됨</Text> · {lastSyncedTime}
             </Text>
           </View>
           <View style={styles.apiLiveBadge}>
@@ -232,16 +232,16 @@ export default function RecommendationScreen({ navigation, route }) {
                     </Text>
                     {comparison.topMatchedItemName && (
                       <View style={styles.matchedItemNotice}>
-                        <Ionicons name="checkmark-circle" size={12} color="#4F46E5" />
+                        <Ionicons name="checkmark-circle" size={12} color="#1D786C" />
                         <Text style={styles.matchedItemNoticeText} numberOfLines={1}>
-                          API 실시간 1위: {comparison.topMatchedItemName}
+                          가격 정보: {comparison.topMatchedItemName}
                         </Text>
                       </View>
                     )}
                     <View style={styles.priceRowHeader}>
                       <View>
                         <Text style={styles.standardPriceText}>
-                          정상가 {comparison.standardPrice?.toLocaleString() || '미등록'}원
+                          기준가 {comparison.standardPrice?.toLocaleString() || '미등록'}원
                         </Text>
                         <Text style={styles.shippingNoticeText}>
                           {lowestStore?.shippingFee === 0
@@ -251,7 +251,7 @@ export default function RecommendationScreen({ navigation, route }) {
                       </View>
                       <View style={styles.priceRightCol}>
                         <View style={styles.lowestPriceBadgeWrap}>
-                          <Text style={styles.lowestPriceLabel}>API 최저가 1위</Text>
+                          <Text style={styles.lowestPriceLabel}>최저가</Text>
                           <Text style={styles.lowestHighlightText}>
                             {displayLowestPrice.toLocaleString()}원
                           </Text>
@@ -260,7 +260,7 @@ export default function RecommendationScreen({ navigation, route }) {
                           style={styles.editPriceChip}
                           onPress={() => handleOpenPriceEdit(item, displayLowestPrice)}
                         >
-                          <Ionicons name="pencil" size={11} color="#6366F1" />
+                          <Ionicons name="pencil" size={11} color="#348F82" />
                           <Text style={styles.editPriceChipText}>가격 직접 수정</Text>
                         </TouchableOpacity>
                       </View>
@@ -291,7 +291,7 @@ export default function RecommendationScreen({ navigation, route }) {
                           {lowestStore?.storeName || `${lowestTheme.name} 실시간 1위`}
                         </Text>
                         <View style={styles.realLowestChip}>
-                          <Text style={styles.realLowestChipText}>실시간 최상단 1위</Text>
+                          <Text style={styles.realLowestChipText}>최저가</Text>
                         </View>
                       </View>
                       <Text style={styles.lowestBtnSub} numberOfLines={1}>
@@ -311,7 +311,7 @@ export default function RecommendationScreen({ navigation, route }) {
                         { color: lowestTheme.textColor },
                       ]}
                     >
-                      실시간 최저가 보기
+                      최저가 보기
                     </Text>
                     <Ionicons name="open-outline" size={14} color={lowestTheme.textColor} />
                   </View>
@@ -320,8 +320,8 @@ export default function RecommendationScreen({ navigation, route }) {
                 {/* 2. 각 쇼핑몰 사이트 내 실시간 최저가(낮은 가격순) 빠른 검색 바 */}
                 <View style={styles.quickMallSection}>
                   <View style={styles.quickMallTitleRow}>
-                    <Text style={styles.quickMallTitle}>쇼핑몰별 실시간 최저가(낮은가격순) 바로가기:</Text>
-                    <Text style={styles.quickMallHint}>클릭 시 실시간 최저가 정렬</Text>
+                    <Text style={styles.quickMallTitle}>쇼핑몰별 가격</Text>
+                    <Text style={styles.quickMallHint}>최저가 순</Text>
                   </View>
                   <View style={styles.quickMallBtnRow}>
                     <TouchableOpacity
@@ -509,13 +509,13 @@ export default function RecommendationScreen({ navigation, route }) {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: '#F5F7F5',
   },
   container: {
     flex: 1,
     paddingHorizontal: 16,
     paddingTop: 10,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: '#F5F7F5',
   },
   header: {
     flexDirection: 'row',
@@ -530,11 +530,11 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 17,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
   },
   headerSub: {
     fontSize: 11,
-    color: '#64748B',
+    color: '#687A73',
     marginTop: 2,
   },
   headerBtnGroup: {
@@ -545,23 +545,23 @@ const styles = StyleSheet.create({
   apiConfigBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
     paddingHorizontal: 8,
     paddingVertical: 6,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#C7D2FE',
+    borderColor: '#B9D8D2',
     gap: 4,
   },
   apiConfigBtnText: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#4F46E5',
+    color: '#1D786C',
   },
   refreshApiBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#4F46E5',
+    backgroundColor: '#1D786C',
     paddingHorizontal: 9,
     paddingVertical: 6,
     borderRadius: 8,
@@ -579,13 +579,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EAF5EF',
     paddingVertical: 8,
     paddingHorizontal: 10,
     borderRadius: 10,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#BBF7D0',
+    borderColor: '#BFE0CE',
   },
   apiStatusLeft: {
     flexDirection: 'row',
@@ -597,19 +597,19 @@ const styles = StyleSheet.create({
     width: 7,
     height: 7,
     borderRadius: 4,
-    backgroundColor: '#10B981',
+    backgroundColor: '#2A9271',
   },
   apiStatusText: {
     fontSize: 11,
-    color: '#166534',
+    color: '#23634D',
     flex: 1,
   },
   boldStatus: {
     fontWeight: '800',
-    color: '#059669',
+    color: '#247F67',
   },
   apiLiveBadge: {
-    backgroundColor: '#059669',
+    backgroundColor: '#247F67',
     paddingHorizontal: 5,
     paddingVertical: 2,
     borderRadius: 4,
@@ -629,8 +629,8 @@ const styles = StyleSheet.create({
     padding: 14,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    shadowColor: '#0F172A',
+    borderColor: '#E1E9E6',
+    shadowColor: '#20332E',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.06,
     shadowRadius: 10,
@@ -644,7 +644,7 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 12,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EEF3F1',
     marginRight: 12,
   },
   productDetails: {
@@ -658,17 +658,17 @@ const styles = StyleSheet.create({
   },
   locationTag: {
     fontSize: 11,
-    color: '#4F46E5',
+    color: '#1D786C',
     fontWeight: '600',
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
   },
   unitTag: {
     fontSize: 11,
-    color: '#64748B',
-    backgroundColor: '#F1F5F9',
+    color: '#687A73',
+    backgroundColor: '#EEF3F1',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
@@ -676,7 +676,7 @@ const styles = StyleSheet.create({
   productName: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#0F172A',
+    color: '#20332E',
     lineHeight: 19,
     marginVertical: 2,
   },
@@ -684,7 +684,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
@@ -694,7 +694,7 @@ const styles = StyleSheet.create({
   matchedItemNoticeText: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#4338CA',
+    color: '#17665D',
   },
   priceRowHeader: {
     flexDirection: 'row',
@@ -704,12 +704,12 @@ const styles = StyleSheet.create({
   },
   standardPriceText: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: '#94A39D',
     textDecorationLine: 'line-through',
   },
   shippingNoticeText: {
     fontSize: 10,
-    color: '#059669',
+    color: '#247F67',
     fontWeight: '600',
     marginTop: 1,
   },
@@ -740,7 +740,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 2,
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
@@ -748,7 +748,7 @@ const styles = StyleSheet.create({
   editPriceChipText: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#6366F1',
+    color: '#348F82',
   },
   lowestDirectBtn: {
     flexDirection: 'row',
@@ -794,7 +794,7 @@ const styles = StyleSheet.create({
   },
   lowestBtnSub: {
     fontSize: 11,
-    color: '#475569',
+    color: '#4B5E56',
     fontWeight: '500',
     marginTop: 1,
   },
@@ -813,12 +813,12 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   quickMallSection: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     borderRadius: 10,
     padding: 8,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
   },
   quickMallTitleRow: {
     flexDirection: 'row',
@@ -829,11 +829,11 @@ const styles = StyleSheet.create({
   quickMallTitle: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#334155',
+    color: '#3C5049',
   },
   quickMallHint: {
     fontSize: 10,
-    color: '#6366F1',
+    color: '#348F82',
     fontWeight: '600',
   },
   quickMallBtnRow: {
@@ -862,18 +862,18 @@ const styles = StyleSheet.create({
     borderColor: '#FDE68A',
   },
   chipNaver: {
-    backgroundColor: '#ECFDF5',
-    borderColor: '#A7F3D0',
+    backgroundColor: '#EAF5EF',
+    borderColor: '#BFE0CE',
   },
   quickMallChipText: {
     fontSize: 10,
     fontWeight: '800',
-    color: '#1E293B',
+    color: '#263C35',
   },
   comparisonSectionTitle: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#475569',
+    color: '#4B5E56',
     marginBottom: 8,
   },
   storesContainer: {
@@ -884,10 +884,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 10,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
   },
   storeRowLowest: {
     backgroundColor: '#FEF2F2',
@@ -907,7 +907,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
   },
   mallLogoIcon: {
     fontSize: 14,
@@ -923,7 +923,7 @@ const styles = StyleSheet.create({
   mallName: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#0F172A',
+    color: '#20332E',
   },
   lowestBadge: {
     backgroundColor: '#EF4444',
@@ -938,7 +938,7 @@ const styles = StyleSheet.create({
   },
   deliveryText: {
     fontSize: 10,
-    color: '#64748B',
+    color: '#687A73',
     marginTop: 1,
   },
   storeRight: {
@@ -957,7 +957,7 @@ const styles = StyleSheet.create({
   storePrice: {
     fontSize: 13,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
   },
   storePriceLowest: {
     color: '#DC2626',
@@ -990,12 +990,12 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   addCartBtnLowest: {
-    backgroundColor: '#4F46E5',
+    backgroundColor: '#1D786C',
   },
   addCartBtnNormal: {
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
     borderWidth: 1,
-    borderColor: '#C7D2FE',
+    borderColor: '#B9D8D2',
   },
   addCartBtnText: {
     fontSize: 11,
@@ -1005,6 +1005,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   addCartBtnTextNormal: {
-    color: '#4F46E5',
+    color: '#1D786C',
   },
 });

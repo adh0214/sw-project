@@ -157,8 +157,8 @@ export default function ProductModal({
             <View style={styles.cycleSettingCard}>
               <View style={styles.cycleHeaderRow}>
                 <View style={styles.cycleTitleWrap}>
-                  <Ionicons name="timer" size={18} color="#4F46E5" />
-                  <Text style={styles.cycleMainTitle}>자동 소모 시기 설정 (15일 단위)</Text>
+                  <Ionicons name="timer" size={18} color="#1D786C" />
+                  <Text style={styles.cycleMainTitle}>소모 주기</Text>
                 </View>
                 <View style={styles.cycleBadge}>
                   <Text style={styles.cycleBadgeText}>{consumptionCycleDays}일 마다 -1개 감소</Text>
@@ -172,13 +172,13 @@ export default function ProductModal({
 
               {/* 15일 단위 미세 조절 스테퍼 */}
               <View style={styles.stepperContainer}>
-                <Text style={styles.stepperLabel}>감소 주기 세세 조절:</Text>
+                <Text style={styles.stepperLabel}>주기 조절</Text>
                 <View style={styles.stepperBox}>
                   <TouchableOpacity
                     style={styles.stepperBtn}
                     onPress={() => handleAdjustCycle(-15)}
                   >
-                    <Ionicons name="remove" size={18} color="#4F46E5" />
+                    <Ionicons name="remove" size={18} color="#1D786C" />
                     <Text style={styles.stepperBtnSub}>-15일</Text>
                   </TouchableOpacity>
 
@@ -193,14 +193,14 @@ export default function ProductModal({
                     style={styles.stepperBtn}
                     onPress={() => handleAdjustCycle(15)}
                   >
-                    <Ionicons name="add" size={18} color="#4F46E5" />
+                    <Ionicons name="add" size={18} color="#1D786C" />
                     <Text style={styles.stepperBtnSub}>+15일</Text>
                   </TouchableOpacity>
                 </View>
               </View>
 
               {/* 15일 단위 빠른 프리셋 칩 */}
-              <Text style={styles.presetSectionLabel}>추천 소모 주기 빠른 선택:</Text>
+              <Text style={styles.presetSectionLabel}>빠른 선택</Text>
               <View style={styles.chipGrid}>
                 {cyclePresets.map((preset, pIdx) => {
                   const isSelected = consumptionCycleDays === preset.days;
@@ -220,20 +220,20 @@ export default function ProductModal({
             </View>
 
             {/* 수량 설정 */}
-            <Text style={styles.label}>현재 보유 수량</Text>
+            <Text style={styles.label}>보유 수량</Text>
             <View style={styles.qtyRow}>
               <TouchableOpacity
                 style={styles.qtyBtn}
                 onPress={() => setQuantity(Math.max(0, quantity - 1))}
               >
-                <Ionicons name="remove" size={18} color="#0F172A" />
+                <Ionicons name="remove" size={18} color="#20332E" />
               </TouchableOpacity>
               <Text style={styles.qtyValue}>{quantity}개</Text>
               <TouchableOpacity
                 style={styles.qtyBtn}
                 onPress={() => setQuantity(quantity + 1)}
               >
-                <Ionicons name="add" size={18} color="#0F172A" />
+                <Ionicons name="add" size={18} color="#20332E" />
               </TouchableOpacity>
             </View>
 
@@ -329,12 +329,12 @@ const styles = StyleSheet.create({
     paddingTop: 18,
     paddingBottom: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#E2E8F0',
+    borderBottomColor: '#E1E9E6',
   },
   headerTitle: {
     fontSize: 17,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
   },
   closeBtn: {
     padding: 4,
@@ -347,41 +347,41 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
     borderWidth: 1,
-    borderColor: '#C7D2FE',
+    borderColor: '#B9D8D2',
     borderRadius: 12,
     paddingVertical: 12,
     marginBottom: 16,
     gap: 8,
   },
   barcodeScanButtonText: {
-    color: '#4F46E5',
+    color: '#1D786C',
     fontSize: 13,
     fontWeight: '700',
   },
   label: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#334155',
+    color: '#3C5049',
     marginBottom: 6,
     marginTop: 10,
   },
   input: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CDDAD5',
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 10,
     fontSize: 14,
-    color: '#0F172A',
+    color: '#20332E',
     marginBottom: 6,
   },
   cycleSettingCard: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     borderWidth: 1.5,
-    borderColor: '#C7D2FE',
+    borderColor: '#B9D8D2',
     borderRadius: 16,
     padding: 14,
     marginTop: 10,
@@ -401,10 +401,10 @@ const styles = StyleSheet.create({
   cycleMainTitle: {
     fontSize: 14,
     fontWeight: '800',
-    color: '#3730A3',
+    color: '#17665D',
   },
   cycleBadge: {
-    backgroundColor: '#4F46E5',
+    backgroundColor: '#1D786C',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
@@ -416,7 +416,7 @@ const styles = StyleSheet.create({
   },
   cycleDesc: {
     fontSize: 11,
-    color: '#64748B',
+    color: '#687A73',
     lineHeight: 16,
     marginBottom: 12,
   },
@@ -426,7 +426,7 @@ const styles = StyleSheet.create({
   stepperLabel: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#475569',
+    color: '#4B5E56',
     marginBottom: 6,
   },
   stepperBox: {
@@ -435,14 +435,14 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CDDAD5',
     borderRadius: 12,
     padding: 6,
   },
   stepperBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 8,
@@ -451,7 +451,7 @@ const styles = StyleSheet.create({
   stepperBtnSub: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#4F46E5',
+    color: '#1D786C',
   },
   stepperValueBox: {
     alignItems: 'center',
@@ -459,17 +459,17 @@ const styles = StyleSheet.create({
   stepperValueText: {
     fontSize: 18,
     fontWeight: '900',
-    color: '#0F172A',
+    color: '#20332E',
   },
   stepperApproxText: {
     fontSize: 11,
-    color: '#64748B',
+    color: '#687A73',
     fontWeight: '500',
   },
   presetSectionLabel: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#475569',
+    color: '#4B5E56',
     marginBottom: 6,
   },
   chipGrid: {
@@ -480,18 +480,18 @@ const styles = StyleSheet.create({
   presetChip: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CDDAD5',
     borderRadius: 8,
     paddingHorizontal: 9,
     paddingVertical: 6,
   },
   presetChipActive: {
-    backgroundColor: '#4F46E5',
-    borderColor: '#4338CA',
+    backgroundColor: '#1D786C',
+    borderColor: '#17665D',
   },
   presetChipText: {
     fontSize: 11,
-    color: '#475569',
+    color: '#4B5E56',
     fontWeight: '600',
   },
   presetChipTextActive: {
@@ -508,16 +508,16 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 10,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EEF3F1',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CDDAD5',
   },
   qtyValue: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
     minWidth: 40,
     textAlign: 'center',
   },
@@ -526,21 +526,21 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   pill: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CDDAD5',
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 7,
     marginRight: 6,
   },
   pillActive: {
-    backgroundColor: '#4F46E5',
-    borderColor: '#4338CA',
+    backgroundColor: '#1D786C',
+    borderColor: '#17665D',
   },
   pillText: {
     fontSize: 12,
-    color: '#475569',
+    color: '#4B5E56',
     fontWeight: '600',
   },
   pillTextActive: {
@@ -559,7 +559,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#4F46E5',
+    backgroundColor: '#1D786C',
     borderRadius: 14,
     paddingVertical: 14,
     marginTop: 18,

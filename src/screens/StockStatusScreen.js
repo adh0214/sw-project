@@ -31,16 +31,16 @@ export default function StockStatusScreen({ navigation }) {
       <View style={styles.container}>
         {/* 헤더 */}
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>재고 상태 현황 분석</Text>
-          <Text style={styles.headerSub}>실시간 재고 경고 및 소진 위험도 지표</Text>
+          <Text style={styles.headerTitle}>재고 현황</Text>
+          <Text style={styles.headerSub}>부족한 상품을 확인하세요</Text>
         </View>
 
         {/* 상단 통계 대시보드 카드 */}
         <View style={styles.dashboardCard}>
           <View style={styles.dashboardTop}>
             <View>
-              <Text style={styles.safetyRateLabel}>우리집 생필품 안전도</Text>
-              <Text style={[styles.safetyRateVal, { color: safetyRate >= 70 ? '#10B981' : '#EF4444' }]}>
+              <Text style={styles.safetyRateLabel}>재고 안전도</Text>
+              <Text style={[styles.safetyRateVal, { color: safetyRate >= 70 ? '#2A9271' : '#EF4444' }]}>
                 {safetyRate}%
               </Text>
             </View>
@@ -48,10 +48,10 @@ export default function StockStatusScreen({ navigation }) {
               <Ionicons
                 name={safetyRate >= 70 ? 'shield-checkmark' : 'alert-circle'}
                 size={18}
-                color={safetyRate >= 70 ? '#10B981' : '#EF4444'}
+                color={safetyRate >= 70 ? '#2A9271' : '#EF4444'}
               />
-              <Text style={[styles.safetyBadgeText, { color: safetyRate >= 70 ? '#10B981' : '#EF4444' }]}>
-                {safetyRate >= 70 ? '안정적 유지 중' : '재주문 필요'}
+              <Text style={[styles.safetyBadgeText, { color: safetyRate >= 70 ? '#2A9271' : '#EF4444' }]}>
+                {safetyRate >= 70 ? '안정' : '재주문 필요'}
               </Text>
             </View>
           </View>
@@ -62,7 +62,7 @@ export default function StockStatusScreen({ navigation }) {
               style={[styles.statBox, filterMode === 'ALL' && styles.statBoxActive]}
               onPress={() => setFilterMode('ALL')}
             >
-              <Text style={styles.statLabel}>전체 품목</Text>
+              <Text style={styles.statLabel}>전체</Text>
               <Text style={styles.statVal}>{totalCount}개</Text>
             </TouchableOpacity>
 
@@ -70,7 +70,7 @@ export default function StockStatusScreen({ navigation }) {
               style={[styles.statBox, styles.statBoxWarning, filterMode === 'WARNING' && styles.statBoxWarningActive]}
               onPress={() => setFilterMode('WARNING')}
             >
-              <Text style={[styles.statLabel, { color: '#EF4444' }]}>🚨 경고 (부족)</Text>
+              <Text style={[styles.statLabel, { color: '#EF4444' }]}>부족</Text>
               <Text style={[styles.statVal, { color: '#EF4444' }]}>{warningCount}개</Text>
             </TouchableOpacity>
 
@@ -78,8 +78,8 @@ export default function StockStatusScreen({ navigation }) {
               style={[styles.statBox, styles.statBoxSuccess, filterMode === 'SUFFICIENT' && styles.statBoxSuccessActive]}
               onPress={() => setFilterMode('SUFFICIENT')}
             >
-              <Text style={[styles.statLabel, { color: '#10B981' }]}>✅ 여유</Text>
-              <Text style={[styles.statVal, { color: '#10B981' }]}>{sufficientCount}개</Text>
+              <Text style={[styles.statLabel, { color: '#2A9271' }]}>✅ 여유</Text>
+              <Text style={[styles.statVal, { color: '#2A9271' }]}>{sufficientCount}개</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -96,10 +96,10 @@ export default function StockStatusScreen({ navigation }) {
               </View>
               <View>
                 <Text style={styles.recommendBannerTitle}>
-                  부족한 {warningCount}개 품목 실시간 최저가 추천
+                  부족 {warningCount}개 · 최저가 보기
                 </Text>
                 <Text style={styles.recommendBannerSub}>
-                  쿠팡, 네이버, 11번가 동일 제품 가격 비교
+                  쇼핑몰 가격 비교
                 </Text>
               </View>
             </View>
@@ -125,12 +125,12 @@ export default function StockStatusScreen({ navigation }) {
                     {isWarning ? (
                       <View style={styles.warningTag}>
                         <Ionicons name="warning" size={12} color="#EF4444" />
-                        <Text style={styles.warningTagText}>경고 (Warning)</Text>
+                        <Text style={styles.warningTagText}>부족</Text>
                       </View>
                     ) : (
                       <View style={styles.sufficientTag}>
-                        <Ionicons name="checkmark-circle" size={12} color="#10B981" />
-                        <Text style={styles.sufficientTagText}>여유 (Sufficient)</Text>
+                        <Ionicons name="checkmark-circle" size={12} color="#2A9271" />
+                        <Text style={styles.sufficientTagText}>여유</Text>
                       </View>
                     )}
 
@@ -141,7 +141,7 @@ export default function StockStatusScreen({ navigation }) {
                   
                   <View style={styles.itemFooterRow}>
                     <Text style={styles.qtyText}>
-                      보유 수량: <Text style={[styles.qtyNum, isWarning && styles.qtyNumDanger]}>{item.quantity}개</Text>
+                      수량 <Text style={[styles.qtyNum, isWarning && styles.qtyNumDanger]}>{item.quantity}개</Text>
                     </Text>
 
                     {/* 수량 1개 이하 시 [추천 상품 보기] 버튼 활성화 (클릭 시 추천 화면으로 이동) */}
@@ -151,7 +151,7 @@ export default function StockStatusScreen({ navigation }) {
                         onPress={() => navigation.navigate('제품추천', { targetProductId: item.id })}
                       >
                         <Ionicons name="sparkles" size={14} color="#fff" />
-                        <Text style={styles.viewRecommendBtnText}>추천 상품 보기</Text>
+                        <Text style={styles.viewRecommendBtnText}>추천 보기</Text>
                       </TouchableOpacity>
                     ) : (
                       <View style={styles.stableBadge}>
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
     ...theme.shadows.card,
   },
   dashboardTop: {
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomColor: '#EEF3F1',
     paddingBottom: 12,
   },
   safetyRateLabel: {
@@ -222,13 +222,13 @@ const styles = StyleSheet.create({
   safetyBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 14,
     gap: 6,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
   },
   safetyBadgeText: {
     fontSize: 12,
@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   },
   statBox: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     borderRadius: 14,
     paddingVertical: 10,
     paddingHorizontal: 8,
@@ -266,7 +266,7 @@ const styles = StyleSheet.create({
   },
   statBoxSuccessActive: {
     borderWidth: 2,
-    borderColor: '#10B981',
+    borderColor: '#2A9271',
   },
   statLabel: {
     fontSize: 11,
@@ -283,12 +283,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
     borderRadius: 16,
     padding: 12,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: '#C7D2FE',
+    borderColor: '#B9D8D2',
   },
   recommendBannerLeft: {
     flexDirection: 'row',
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
     ...theme.shadows.soft,
   },
   itemCardWarning: {
@@ -332,13 +332,13 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFAFA',
   },
   itemCardSuccess: {
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
   },
   itemImage: {
     width: 72,
     height: 72,
     borderRadius: 14,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: '#E1E9E6',
     marginRight: 12,
   },
   itemBody: {
@@ -375,7 +375,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   sufficientTagText: {
-    color: '#10B981',
+    color: '#2A9271',
     fontSize: 11,
     fontWeight: '700',
   },
@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   stableBadge: {
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EEF3F1',
     paddingVertical: 4,
     paddingHorizontal: 8,
     borderRadius: 8,

@@ -29,7 +29,7 @@ export default function CartAddedModal({
           </View>
 
           <Text style={styles.title}>장바구니 담기 완료!</Text>
-          <Text style={styles.subtitle}>선택하신 최저가 상품이 스마트 장바구니에 추가되었습니다.</Text>
+          <Text style={styles.subtitle}>최저가 상품을 담았어요.</Text>
 
           {/* 상품 요약 카드 */}
           <View style={styles.productCard}>
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   },
   productCard: {
     flexDirection: 'row',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     borderRadius: 16,
     padding: 12,
     width: '100%',
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     height: 64,
     borderRadius: 12,
     marginRight: 12,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: '#E1E9E6',
   },
   productInfo: {
     flex: 1,
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 14,
     borderRadius: 14,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EEF3F1',
     alignItems: 'center',
     justifyContent: 'center',
   },

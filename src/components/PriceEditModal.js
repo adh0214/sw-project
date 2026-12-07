@@ -50,7 +50,7 @@ export default function PriceEditModal({
             <View style={styles.header}>
               <View style={styles.headerLeft}>
                 <Ionicons name="pricetag" size={20} color={theme.colors.primary} />
-                <Text style={styles.headerTitle}>실거래 최저가 직접 수정</Text>
+                <Text style={styles.headerTitle}>가격 수정</Text>
               </View>
               <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
                 <Ionicons name="close" size={20} color={theme.colors.textMuted} />
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
   },
   closeBtn: {
     padding: 4,
@@ -148,12 +148,12 @@ const styles = StyleSheet.create({
   productName: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#1E293B',
+    color: '#263C35',
     marginBottom: 6,
   },
   desc: {
     fontSize: 12,
-    color: '#64748B',
+    color: '#687A73',
     lineHeight: 17,
     marginBottom: 16,
   },
@@ -161,10 +161,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1.5,
-    borderColor: '#4F46E5',
+    borderColor: '#1D786C',
     borderRadius: 12,
     paddingHorizontal: 14,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     marginBottom: 12,
   },
   input: {
@@ -172,12 +172,12 @@ const styles = StyleSheet.create({
     height: 48,
     fontSize: 18,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
   },
   wonText: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#475569',
+    color: '#4B5E56',
   },
   presetRow: {
     flexDirection: 'row',
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
   },
   presetChip: {
     flex: 1,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EEF3F1',
     paddingVertical: 6,
     borderRadius: 8,
     alignItems: 'center',
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
   presetText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#475569',
+    color: '#4B5E56',
   },
   btnRow: {
     flexDirection: 'row',
@@ -204,19 +204,19 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 12,
     borderRadius: 10,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EEF3F1',
     alignItems: 'center',
   },
   cancelBtnText: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#64748B',
+    color: '#687A73',
   },
   saveBtn: {
     flex: 2,
     paddingVertical: 12,
     borderRadius: 10,
-    backgroundColor: '#4F46E5',
+    backgroundColor: '#1D786C',
     alignItems: 'center',
   },
   saveBtnText: {

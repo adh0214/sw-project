@@ -182,7 +182,7 @@ export default function SwipeStockScreen({ navigation }) {
           <View style={styles.progressSection}>
             <View style={styles.progressLabelRow}>
               <Text style={styles.progressTitle}>
-                이번 주 재고 체크: <Text style={styles.progressHighlight}>{isAllSwiped ? totalCount : currentDisplayIndex}/{totalCount}</Text>
+                재고 확인 <Text style={styles.progressHighlight}>{isAllSwiped ? totalCount : currentDisplayIndex}/{totalCount}</Text>
               </Text>
               <Text style={styles.progressPercentage}>
                 {Math.round(progressRatio * 100)}%
@@ -220,7 +220,7 @@ export default function SwipeStockScreen({ navigation }) {
                         <Text style={styles.categoryTagText}>{nextItem.category}</Text>
                       </View>
                       <View style={styles.locationTag}>
-                        <Ionicons name="location-sharp" size={12} color="#4F46E5" />
+                        <Ionicons name="location-sharp" size={12} color="#1D786C" />
                         <Text style={styles.locationTagText}>{nextItem.location}</Text>
                       </View>
                     </View>
@@ -256,14 +256,14 @@ export default function SwipeStockScreen({ navigation }) {
                 <Animated.View
                   style={[styles.stampBadge, styles.stampLeft, { opacity: consumeStampOpacity }]}
                 >
-                  <Text style={styles.stampTextLeft}>🛒 다 씀 (담기)</Text>
+                  <Text style={styles.stampTextLeft}>🛒 다 씀 · 담기</Text>
                 </Animated.View>
 
                 {/* 오른쪽 스와이프 스탬프 라벨: '✅ 넉넉함 (패스)' */}
                 <Animated.View
                   style={[styles.stampBadge, styles.stampRight, { opacity: passStampOpacity }]}
                 >
-                  <Text style={styles.stampTextRight}>✅ 넉넉함 (패스)</Text>
+                  <Text style={styles.stampTextRight}>✅ 여유 · 건너뛰기</Text>
                 </Animated.View>
 
                 {/* 상품 이미지 영역 */}
@@ -283,16 +283,16 @@ export default function SwipeStockScreen({ navigation }) {
                     <View
                       style={[
                         styles.stockDot,
-                        { backgroundColor: currentItem.quantity <= 1 ? '#EF4444' : '#10B981' },
+                        { backgroundColor: currentItem.quantity <= 1 ? '#EF4444' : '#2A9271' },
                       ]}
                     />
                     <Text
                       style={[
                         styles.stockBadgeText,
-                        { color: currentItem.quantity <= 1 ? '#DC2626' : '#059669' },
+                        { color: currentItem.quantity <= 1 ? '#DC2626' : '#247F67' },
                       ]}
                     >
-                      현재 {currentItem.quantity}개 보유 {currentItem.quantity <= 1 ? '(부족)' : '(여유)'}
+                      {currentItem.quantity}개 · {currentItem.quantity <= 1 ? '부족' : '여유'}
                     </Text>
                   </View>
                 </View>
@@ -304,7 +304,7 @@ export default function SwipeStockScreen({ navigation }) {
                       <Text style={styles.categoryTagText}>{currentItem.category}</Text>
                     </View>
                     <View style={styles.locationTag}>
-                      <Ionicons name="location-sharp" size={12} color="#4F46E5" />
+                      <Ionicons name="location-sharp" size={12} color="#1D786C" />
                       <Text style={styles.locationTagText}>{currentItem.location}</Text>
                     </View>
                   </View>
@@ -314,15 +314,15 @@ export default function SwipeStockScreen({ navigation }) {
                   </Text>
 
                   <View style={styles.priceRow}>
-                    <Text style={styles.unitText}>{currentItem.unit ? `단위: ${currentItem.unit}` : '1개입'}</Text>
+                    <Text style={styles.unitText}>{currentItem.unit || '1개'}</Text>
                     <Text style={styles.priceText}>
                       예상 <Text style={styles.priceHighlight}>{(currentItem.estimatedPrice || 0).toLocaleString()}원</Text>
                     </Text>
                   </View>
 
                   <View style={styles.swipeGuideRow}>
-                    <Text style={styles.swipeGuideLeft}>👈 왼쪽으로 밀면 '다 씀'</Text>
-                    <Text style={styles.swipeGuideRight}>오른쪽으로 밀면 '넉넉함' 👉</Text>
+                    <Text style={styles.swipeGuideLeft}>← 다 썼어요</Text>
+                    <Text style={styles.swipeGuideRight}>충분해요 →</Text>
                   </View>
                 </View>
               </Animated.View>
@@ -333,19 +333,19 @@ export default function SwipeStockScreen({ navigation }) {
               <View style={styles.completedIconCircle}>
                 <Ionicons name="checkmark-done" size={44} color="#fff" />
               </View>
-              <Text style={styles.completedTitle}>이번 주 재고 체크 완료! 🎉</Text>
+              <Text style={styles.completedTitle}>재고 확인 완료 🎉</Text>
               <Text style={styles.completedSubtitle}>
-                총 {totalCount}개 생필품의 재고 상태를 모두 확인했습니다.
+                {totalCount}개 상품을 확인했어요.
               </Text>
 
               <View style={styles.completedSummaryBox}>
                 <View style={styles.summaryItem}>
-                  <Text style={styles.summaryLabel}>확인한 품목</Text>
+                  <Text style={styles.summaryLabel}>확인 품목</Text>
                   <Text style={styles.summaryValue}>{totalCount}개</Text>
                 </View>
                 <View style={styles.summaryDivider} />
                 <View style={styles.summaryItem}>
-                  <Text style={styles.summaryLabel}>장바구니 담김</Text>
+                  <Text style={styles.summaryLabel}>담은 상품</Text>
                   <Text style={[styles.summaryValue, { color: '#EF4444' }]}>
                     {cartCount}개
                   </Text>
@@ -358,7 +358,7 @@ export default function SwipeStockScreen({ navigation }) {
                 activeOpacity={0.85}
               >
                 <Ionicons name="cart" size={20} color="#fff" />
-                <Text style={styles.completedCartBtnText}>장바구니 확인하고 구매하기</Text>
+                <Text style={styles.completedCartBtnText}>장바구니 보기</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -366,8 +366,8 @@ export default function SwipeStockScreen({ navigation }) {
                 onPress={handleRestart}
                 activeOpacity={0.7}
               >
-                <Ionicons name="refresh" size={17} color="#64748B" />
-                <Text style={styles.completedRestartBtnText}>처음부터 다시 체크하기</Text>
+                <Ionicons name="refresh" size={17} color="#687A73" />
+                <Text style={styles.completedRestartBtnText}>다시 확인</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -387,7 +387,7 @@ export default function SwipeStockScreen({ navigation }) {
               </View>
               <View style={styles.btnTextWrap}>
                 <Text style={styles.btnTitleRed}>다 씀</Text>
-                <Text style={styles.btnSubRed}>장바구니 추가</Text>
+                <Text style={styles.btnSubRed}>담기</Text>
               </View>
             </TouchableOpacity>
 
@@ -398,11 +398,11 @@ export default function SwipeStockScreen({ navigation }) {
               activeOpacity={0.8}
             >
               <View style={styles.btnIconCircleGreen}>
-                <Ionicons name="checkmark" size={26} color="#10B981" />
+                <Ionicons name="checkmark" size={26} color="#2A9271" />
               </View>
               <View style={styles.btnTextWrap}>
-                <Text style={styles.btnTitleGreen}>넉넉함</Text>
-                <Text style={styles.btnSubGreen}>패스하기</Text>
+                <Text style={styles.btnTitleGreen}>여유</Text>
+                <Text style={styles.btnSubGreen}>건너뛰기</Text>
               </View>
             </TouchableOpacity>
           </View>
@@ -415,11 +415,11 @@ export default function SwipeStockScreen({ navigation }) {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: '#F5F7F5',
   },
   container: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: '#F5F7F5',
     flexDirection: 'column',
   },
   toastContainer: {
@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
     left: 20,
     right: 20,
     zIndex: 9999,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#20332E',
     borderRadius: 14,
     paddingVertical: 12,
     paddingHorizontal: 16,
@@ -450,7 +450,7 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
-    borderBottomColor: '#E2E8F0',
+    borderBottomColor: '#E1E9E6',
   },
   headerTopRow: {
     flexDirection: 'row',
@@ -474,14 +474,14 @@ const styles = StyleSheet.create({
   brandTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
     letterSpacing: -0.5,
   },
   cartHeaderBtn: {
     width: 38,
     height: 38,
     borderRadius: 12,
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
     justifyContent: 'center',
     alignItems: 'center',
     position: 'relative',
@@ -517,7 +517,7 @@ const styles = StyleSheet.create({
   progressTitle: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#475569',
+    color: '#4B5E56',
   },
   progressHighlight: {
     fontWeight: '800',
@@ -530,13 +530,13 @@ const styles = StyleSheet.create({
   },
   progressBarTrack: {
     height: 6,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: '#E1E9E6',
     borderRadius: 999,
     overflow: 'hidden',
   },
   progressBarFill: {
     height: '100%',
-    backgroundColor: '#4F46E5',
+    backgroundColor: '#1D786C',
     borderRadius: 999,
   },
   cardDeckArea: {
@@ -561,9 +561,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
     overflow: 'hidden',
-    shadowColor: '#0F172A',
+    shadowColor: '#20332E',
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.08,
     shadowRadius: 14,
@@ -579,7 +579,7 @@ const styles = StyleSheet.create({
   cardImageContainer: {
     width: '100%',
     height: '58%',
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EEF3F1',
     position: 'relative',
   },
   cardImage: {
@@ -608,8 +608,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FEF2F2',
   },
   stockBadgeSafe: {
-    borderColor: '#A7F3D0',
-    backgroundColor: '#ECFDF5',
+    borderColor: '#BFE0CE',
+    backgroundColor: '#EAF5EF',
   },
   stockDot: {
     width: 6,
@@ -648,23 +648,23 @@ const styles = StyleSheet.create({
   locationTag: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#C7D2FE',
+    borderColor: '#B9D8D2',
   },
   locationTagText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#4338CA',
+    color: '#17665D',
     marginLeft: 2,
   },
   cardTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#0F172A',
+    color: '#20332E',
     lineHeight: 22,
     marginTop: 2,
   },
@@ -674,22 +674,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 6,
     borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
+    borderTopColor: '#EEF3F1',
   },
   unitText: {
     fontSize: 12,
-    color: '#64748B',
+    color: '#687A73',
     fontWeight: '500',
   },
   priceText: {
     fontSize: 12,
-    color: '#64748B',
+    color: '#687A73',
     fontWeight: '500',
   },
   priceHighlight: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
   },
   swipeGuideRow: {
     flexDirection: 'row',
@@ -704,7 +704,7 @@ const styles = StyleSheet.create({
   },
   swipeGuideRight: {
     fontSize: 11,
-    color: '#10B981',
+    color: '#2A9271',
     fontWeight: '600',
   },
   stampBadge: {
@@ -724,8 +724,8 @@ const styles = StyleSheet.create({
   },
   stampRight: {
     left: 20,
-    backgroundColor: '#10B981',
-    borderColor: '#059669',
+    backgroundColor: '#2A9271',
+    borderColor: '#247F67',
     transform: [{ rotate: '-12deg' }],
   },
   stampTextLeft: {
@@ -744,7 +744,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: '#E2E8F0',
+    borderTopColor: '#E1E9E6',
     gap: 12,
   },
   btnConsume: {
@@ -791,13 +791,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#EAF5EF',
     borderWidth: 1.5,
     borderColor: '#6EE7B7',
     borderRadius: 16,
     paddingVertical: 12,
     paddingHorizontal: 12,
-    shadowColor: '#10B981',
+    shadowColor: '#2A9271',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -815,12 +815,12 @@ const styles = StyleSheet.create({
   btnTitleGreen: {
     fontSize: 14,
     fontWeight: '800',
-    color: '#059669',
+    color: '#247F67',
   },
   btnSubGreen: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#10B981',
+    color: '#2A9271',
   },
   completedCard: {
     backgroundColor: '#FFFFFF',
@@ -829,8 +829,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    shadowColor: '#0F172A',
+    borderColor: '#E1E9E6',
+    shadowColor: '#20332E',
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.08,
     shadowRadius: 14,
@@ -841,11 +841,11 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: '#10B981',
+    backgroundColor: '#2A9271',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
-    shadowColor: '#10B981',
+    shadowColor: '#2A9271',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.25,
     shadowRadius: 8,
@@ -854,20 +854,20 @@ const styles = StyleSheet.create({
   completedTitle: {
     fontSize: 19,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
     marginBottom: 6,
     textAlign: 'center',
   },
   completedSubtitle: {
     fontSize: 13,
-    color: '#64748B',
+    color: '#687A73',
     textAlign: 'center',
     lineHeight: 18,
     marginBottom: 18,
   },
   completedSummaryBox: {
     flexDirection: 'row',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     borderRadius: 14,
     paddingVertical: 12,
     paddingHorizontal: 16,
@@ -875,7 +875,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
     marginBottom: 18,
   },
   summaryItem: {
@@ -883,30 +883,30 @@ const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: 11,
-    color: '#64748B',
+    color: '#687A73',
     fontWeight: '600',
     marginBottom: 3,
   },
   summaryValue: {
     fontSize: 17,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
   },
   summaryDivider: {
     width: 1,
     height: 24,
-    backgroundColor: '#CBD5E1',
+    backgroundColor: '#CDDAD5',
   },
   completedCartBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#4F46E5',
+    backgroundColor: '#1D786C',
     width: '100%',
     paddingVertical: 14,
     borderRadius: 14,
     marginBottom: 10,
-    shadowColor: '#4F46E5',
+    shadowColor: '#1D786C',
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.2,
     shadowRadius: 6,
@@ -926,7 +926,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   completedRestartBtnText: {
-    color: '#64748B',
+    color: '#687A73',
     fontSize: 12,
     fontWeight: '600',
   },

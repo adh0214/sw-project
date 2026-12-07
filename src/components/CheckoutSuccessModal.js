@@ -35,8 +35,8 @@ export default function CheckoutSuccessModal({
           {/* 재고 자동 복구 피드백 박스 */}
           <View style={styles.autoRestoreCard}>
             <View style={styles.restoreHeader}>
-              <Ionicons name="checkmark-done-circle" size={20} color="#10B981" />
-              <Text style={styles.restoreHeaderTitle}>재고 수량 자동 증가 (+충전 완료)</Text>
+              <Ionicons name="checkmark-done-circle" size={20} color="#2A9271" />
+              <Text style={styles.restoreHeaderTitle}>재고를 채웠어요</Text>
             </View>
             <Text style={styles.restoreDesc}>
               수량 부족 '경고(Warning)' 상태에서 즉시 '여유(Sufficient)' 상태로 자동 전환되었습니다.
@@ -79,7 +79,7 @@ export default function CheckoutSuccessModal({
             }}
           >
             <Ionicons name="stats-chart" size={18} color="#fff" />
-            <Text style={styles.confirmBtnText}>업데이트된 재고 현황 확인하기</Text>
+            <Text style={styles.confirmBtnText}>재고 확인</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -144,11 +144,11 @@ const styles = StyleSheet.create({
   restoreHeaderTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#065F46',
+    color: '#23634D',
   },
   restoreDesc: {
     fontSize: 12,
-    color: '#047857',
+    color: '#287457',
     marginBottom: 10,
     lineHeight: 16,
   },
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   qtyBadge: {
-    backgroundColor: '#059669',
+    backgroundColor: '#247F67',
     paddingVertical: 2,
     paddingHorizontal: 8,
     borderRadius: 8,
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   receiptCard: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     borderRadius: 16,
     padding: 14,
     width: '100%',

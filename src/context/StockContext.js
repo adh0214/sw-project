@@ -85,10 +85,7 @@ export const StockProvider = ({ children }) => {
     const daysLeft = Math.max(0, cycle - diffDays);
     const percentPassed = Math.min(100, Math.round((diffDays / cycle) * 100));
 
-    let dDayText = `D-${daysLeft}`;
-    if (daysLeft === 0) {
-      dDayText = 'D-Day (소모 주기 도래)';
-    }
+    const dDayText = daysLeft === 0 ? '오늘' : `${daysLeft}일 후`;
 
     const next = new Date(`${baseDateStr}T00:00:00.000Z`);
     next.setUTCDate(next.getUTCDate() + cycle);

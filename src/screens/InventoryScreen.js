@@ -4,6 +4,7 @@ import {
   Text,
   StyleSheet,
   FlatList,
+  ScrollView,
   TouchableOpacity,
   Image,
   TextInput,
@@ -107,10 +108,8 @@ export default function InventoryScreen({ navigation }) {
         {/* 상단 헤더 & 바코드 카메라 스캔 버튼 */}
         <View style={styles.topHeader}>
           <View>
-            <Text style={styles.appTitle}>SwipeStock 인벤토리</Text>
-            <Text style={styles.appSubtitle}>
-              15일 단위 자동 소모 주기 & 스마트 바코드 재고관리
-            </Text>
+            <Text style={styles.appTitle}>재고 목록</Text>
+            <Text style={styles.appSubtitle}>상품 · 수량 · 주기</Text>
           </View>
           <View style={styles.headerBtnRow}>
             {/* 바코드 스캔 버튼 */}
@@ -120,7 +119,7 @@ export default function InventoryScreen({ navigation }) {
               activeOpacity={0.8}
             >
               <MaterialCommunityIcons name="barcode-scan" size={20} color="#fff" />
-              <Text style={styles.scanBtnText}>바코드 스캔</Text>
+              <Text style={styles.scanBtnText}>스캔</Text>
             </TouchableOpacity>
 
             {/* 새 품목 등록 버튼 */}
@@ -130,7 +129,7 @@ export default function InventoryScreen({ navigation }) {
               activeOpacity={0.8}
             >
               <Ionicons name="add" size={20} color="#fff" />
-              <Text style={styles.addBtnText}>등록</Text>
+              <Text style={styles.addBtnText}>추가</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -138,13 +137,13 @@ export default function InventoryScreen({ navigation }) {
         {/* 15일 단위 자동 소모 시스템 안내 배너 */}
         <View style={styles.autoConsumeBanner}>
           <View style={styles.autoConsumeLeft}>
-            <Ionicons name="time" size={18} color="#4F46E5" />
+            <Ionicons name="time" size={18} color="#1D786C" />
             <View>
               <Text style={styles.autoConsumeTitle}>
-                15일 단위 자동 소모 주기 적용 중
+                소모 주기 자동 관리
               </Text>
               <Text style={styles.autoConsumeSub}>
-                설정 주기가 지나면 자동으로 수량이 -1개씩 소모되어 부족 상태를 알립니다.
+                주기가 지나면 수량을 자동으로 줄여요.
               </Text>
             </View>
           </View>
@@ -155,7 +154,7 @@ export default function InventoryScreen({ navigation }) {
           <Ionicons name="search" size={18} color={theme.colors.textMuted} />
           <TextInput
             style={styles.searchInput}
-            placeholder="생필품 이름, 카테고리 검색..."
+            placeholder="상품명·분류 검색"
             placeholderTextColor={theme.colors.textMuted}
             value={searchQuery}
             onChangeText={setSearchQuery}
@@ -168,7 +167,12 @@ export default function InventoryScreen({ navigation }) {
         </View>
 
         {/* 보관 위치 필터 칩 */}
-        <View style={styles.locationFilterRow}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.locationFilterScroll}
+          contentContainerStyle={styles.locationFilterRow}
+        >
           {locations.map((loc, idx) => (
             <TouchableOpacity
               key={idx}
@@ -188,7 +192,7 @@ export default function InventoryScreen({ navigation }) {
               </Text>
             </TouchableOpacity>
           ))}
-        </View>
+        </ScrollView>
 
         {/* 재고 리스트 */}
         <FlatList
@@ -224,11 +228,11 @@ export default function InventoryScreen({ navigation }) {
                   {/* ★ 15일 단위 자동 소모 시기 및 D-Day 인디케이터 ★ */}
                   <View style={styles.cycleInfoBox}>
                     <View style={styles.cycleInfoLeft}>
-                      <Ionicons name="timer-outline" size={14} color="#4F46E5" />
+                      <Ionicons name="timer-outline" size={14} color="#1D786C" />
                       <Text style={styles.cycleText}>
                         <Text style={styles.cycleBold}>{item.consumptionCycleDays || 30}일</Text>
-                        마다 1개 감소
-                        {dDayInfo.nextDecreaseDate ? ` · ${dDayInfo.nextDecreaseDate}` : ''}
+                        마다 1개 줄어요
+                        {dDayInfo.nextDecreaseDate ? ` · ${dDayInfo.nextDecreaseDate.slice(5).replace('-', '/')}` : ''}
                       </Text>
                       <View
                         style={[
@@ -283,14 +287,14 @@ export default function InventoryScreen({ navigation }) {
                         style={styles.qtyBtn}
                         onPress={() => updateQuantity(item.id, -1)}
                       >
-                        <Ionicons name="remove" size={14} color="#0F172A" />
+                        <Ionicons name="remove" size={14} color="#20332E" />
                       </TouchableOpacity>
                       <Text style={styles.qtyText}>{item.quantity}개</Text>
                       <TouchableOpacity
                         style={styles.qtyBtn}
                         onPress={() => updateQuantity(item.id, 1)}
                       >
-                        <Ionicons name="add" size={14} color="#0F172A" />
+                        <Ionicons name="add" size={14} color="#20332E" />
                       </TouchableOpacity>
                     </View>
 
@@ -308,7 +312,7 @@ export default function InventoryScreen({ navigation }) {
                         style={styles.iconBtn}
                         onPress={() => handleOpenEditModal(item)}
                       >
-                        <Ionicons name="create-outline" size={18} color="#475569" />
+                        <Ionicons name="create-outline" size={18} color="#4B5E56" />
                       </TouchableOpacity>
                       <TouchableOpacity
                         style={styles.iconBtn}
@@ -347,13 +351,13 @@ export default function InventoryScreen({ navigation }) {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: '#F5F7F5',
   },
   container: {
     flex: 1,
     paddingHorizontal: 16,
     paddingTop: 10,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: '#F5F7F5',
   },
   topHeader: {
     flexDirection: 'row',
@@ -364,11 +368,11 @@ const styles = StyleSheet.create({
   appTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
   },
   appSubtitle: {
     fontSize: 11,
-    color: '#64748B',
+    color: '#687A73',
     marginTop: 2,
   },
   headerBtnRow: {
@@ -378,9 +382,10 @@ const styles = StyleSheet.create({
   scanBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#20332E',
     paddingHorizontal: 10,
     paddingVertical: 7,
+    minHeight: 44,
     borderRadius: 10,
     gap: 4,
   },
@@ -392,9 +397,10 @@ const styles = StyleSheet.create({
   addBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#4F46E5',
+    backgroundColor: '#1D786C',
     paddingHorizontal: 10,
     paddingVertical: 7,
+    minHeight: 44,
     borderRadius: 10,
     gap: 4,
   },
@@ -404,12 +410,12 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   autoConsumeBanner: {
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
     borderRadius: 12,
     padding: 10,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#C7D2FE',
+    borderColor: '#B9D8D2',
   },
   autoConsumeLeft: {
     flexDirection: 'row',
@@ -419,11 +425,11 @@ const styles = StyleSheet.create({
   autoConsumeTitle: {
     fontSize: 12,
     fontWeight: '800',
-    color: '#3730A3',
+    color: '#17665D',
   },
   autoConsumeSub: {
     fontSize: 10,
-    color: '#4338CA',
+    color: '#17665D',
     marginTop: 1,
   },
   searchBar: {
@@ -433,20 +439,25 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 8,
+    minHeight: 44,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
     marginBottom: 10,
     gap: 8,
   },
   searchInput: {
     flex: 1,
     fontSize: 13,
-    color: '#0F172A',
+    color: '#20332E',
+  },
+  locationFilterScroll: {
+    flexGrow: 0,
+    marginBottom: 12,
   },
   locationFilterRow: {
     flexDirection: 'row',
     gap: 6,
-    marginBottom: 12,
+    paddingRight: 8,
   },
   filterChip: {
     backgroundColor: '#FFFFFF',
@@ -454,16 +465,16 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
   },
   filterChipActive: {
-    backgroundColor: '#4F46E5',
-    borderColor: '#4338CA',
+    backgroundColor: '#1D786C',
+    borderColor: '#17665D',
   },
   filterChipText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#64748B',
+    color: '#687A73',
   },
   filterChipTextActive: {
     color: '#FFFFFF',
@@ -479,8 +490,8 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    shadowColor: '#0F172A',
+    borderColor: '#E1E9E6',
+    shadowColor: '#20332E',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 6,
@@ -494,7 +505,7 @@ const styles = StyleSheet.create({
     width: 76,
     height: 76,
     borderRadius: 12,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EEF3F1',
     marginRight: 12,
   },
   cardContent: {
@@ -517,8 +528,8 @@ const styles = StyleSheet.create({
   },
   locationPill: {
     fontSize: 10,
-    color: '#4F46E5',
-    backgroundColor: '#EEF2FF',
+    color: '#1D786C',
+    backgroundColor: '#E8F2F0',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
@@ -537,18 +548,18 @@ const styles = StyleSheet.create({
   itemName: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#0F172A',
+    color: '#20332E',
     lineHeight: 19,
     marginVertical: 4,
   },
   cycleInfoBox: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7F5',
     borderRadius: 8,
     paddingHorizontal: 8,
     paddingVertical: 6,
     marginBottom: 6,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
     gap: 6,
   },
   cycleInfoLeft: {
@@ -559,11 +570,11 @@ const styles = StyleSheet.create({
   },
   cycleText: {
     fontSize: 11,
-    color: '#475569',
+    color: '#4B5E56',
   },
   cycleBold: {
     fontWeight: '800',
-    color: '#334155',
+    color: '#3C5049',
   },
   dDayPill: {
     paddingHorizontal: 6,
@@ -571,7 +582,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   dDayPillNormal: {
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#E8F2F0',
   },
   dDayPillUrgent: {
     backgroundColor: '#FEF2F2',
@@ -581,7 +592,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   dDayTextNormal: {
-    color: '#4F46E5',
+    color: '#1D786C',
   },
   dDayTextUrgent: {
     color: '#DC2626',
@@ -593,7 +604,7 @@ const styles = StyleSheet.create({
   cycleAdjustBtn: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CDDAD5',
     borderRadius: 4,
     paddingHorizontal: 5,
     paddingVertical: 2,
@@ -601,7 +612,7 @@ const styles = StyleSheet.create({
   cycleAdjustBtnText: {
     fontSize: 9,
     fontWeight: '700',
-    color: '#4F46E5',
+    color: '#1D786C',
   },
   cardBottomRow: {
     flexDirection: 'row',
@@ -611,10 +622,10 @@ const styles = StyleSheet.create({
   qtyBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EEF3F1',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E1E9E6',
   },
   qtyBtn: {
     paddingHorizontal: 8,
@@ -623,7 +634,7 @@ const styles = StyleSheet.create({
   qtyText: {
     fontSize: 12,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#20332E',
     minWidth: 28,
     textAlign: 'center',
   },
