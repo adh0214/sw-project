@@ -451,21 +451,28 @@ const styles = StyleSheet.create({
     color: '#20332E',
   },
   locationFilterScroll: {
+    height: 40,
     flexGrow: 0,
-    marginBottom: 12,
+    flexShrink: 0,
+    marginBottom: 10,
   },
   locationFilterRow: {
     flexDirection: 'row',
+    alignItems: 'center',
     gap: 6,
+    minHeight: 40,
     paddingRight: 8,
   },
   filterChip: {
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 10,
-    paddingVertical: 6,
+    minHeight: 30,
+    paddingVertical: 4,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#E1E9E6',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   filterChipActive: {
     backgroundColor: '#1D786C',
@@ -473,6 +480,7 @@ const styles = StyleSheet.create({
   },
   filterChipText: {
     fontSize: 11,
+    lineHeight: 16,
     fontWeight: '600',
     color: '#687A73',
   },
