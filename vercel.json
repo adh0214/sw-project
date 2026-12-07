@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/barcode.js": {
-      "includeFiles": "serverless/barcodeCatalog.json.gz"
+      "includeFiles": "serverless/barcodeCatalog*.json.gz"
     },
     "server.js": {
       "includeFiles": "dist/**"
